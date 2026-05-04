@@ -7,6 +7,6 @@ class ProductsController < ApplicationController
 
   private
     def set_product
-      @product = Product.find(params.expect(:id))
+      @product = Product.find_puid(params.expect(:id))
     end
 end

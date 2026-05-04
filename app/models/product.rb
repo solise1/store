@@ -1,4 +1,6 @@
 class Product < ApplicationRecord
+  include PublicUid::ModelConcern
+
   has_many :line_items
 
   has_one_attached :image

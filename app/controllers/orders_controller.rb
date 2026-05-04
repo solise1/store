@@ -10,6 +10,7 @@ class OrdersController < ApplicationController
 
   def new
     @order = Order.new
+    @order.email = current_user.email if signed_in?
   end
 
   def edit
@@ -64,7 +65,7 @@ class OrdersController < ApplicationController
     end
 
     def set_order
-      @order = Order.find(params.expect(:id))
+      @order = Order.find_puid(params.expect(:id))
     end
 
     def order_params

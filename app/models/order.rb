@@ -1,4 +1,6 @@
 class Order < ApplicationRecord
+  include PublicUid::ModelConcern
+
   has_many :line_items, dependent: :destroy
 
   validates :name, presence: true
@@ -6,8 +8,7 @@ class Order < ApplicationRecord
   validates :email, presence: true
 
   enum :pay_type, {
-    "Cash"        => 0,
-    "Credit card" => 1
+    "Cash" => 0
   }, validate: true
 
   scope :last_thirty_days, -> { where("created_at > ?", 30.days.ago) }

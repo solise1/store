@@ -5,7 +5,7 @@ class LineItemsController < ApplicationController
   before_action :set_line_item, only: %i[update destroy]
 
   def create
-    product = Product.find params[:product_id]
+    product = Product.find_puid params[:product_id]
     @line_item = @cart.add_product(product)
 
     respond_to do |format|
@@ -45,7 +45,7 @@ class LineItemsController < ApplicationController
   private
     # Use callbacks to share common setup or constraints between actions.
     def set_line_item
-      @line_item = LineItem.find(params.expect(:id))
+      @line_item = LineItem.find_puid(params.expect(:id))
     end
 
     # Only allow a list of trusted parameters through.

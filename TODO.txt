@@ -8,9 +8,7 @@
 - Consider adding a boolean for orders that have already been handled (maybe deleting any identifiable info after the fact)
 
 # Remaining of TODO list:
-- implement slugs or puids where applicable
 - add tests for everything (in progress)
-- payments
 - deploy
 - improve frontend (in progress)
 - setup mail

@@ -5,18 +5,17 @@
 #   gem "sqlite3"
 #
 default: &default
-  adapter: sqlite3
+  adapter: postgresql
+  encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
   timeout: 5000
+  password: <%= Rails.application.credentials.database_password %>
 
 development:
   <<: *default
-  adapter: postgresql
-  encoding: unicode
   database: store_dev
   pool: 5
   username: sol
-  password: <%= ENV['DATABASE_PASSWORD'] %>
 
 # Warning: The database defined as "test" will be erased and
 # re-generated from your development database when you run "rake".
@@ -31,7 +30,11 @@ test:
 production:
   primary:
     <<: *default
-    database: storage/production.sqlite3
+    database: store
+    pool: 5
+    username: neondb_owner
+    host: ep-aged-night-alynhady.c-3.eu-central-1.aws.neon.tech
+
   cache:
     <<: *default
     database: storage/production_cache.sqlite3

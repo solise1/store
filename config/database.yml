@@ -1,9 +1,3 @@
-# SQLite. Versions 3.8.0 and up are supported.
-#   gem install sqlite3
-#
-#   Ensure the SQLite 3 gem is defined in your Gemfile
-#   gem "sqlite3"
-#
 default: &default
   adapter: postgresql
   encoding: unicode
@@ -22,28 +16,26 @@ development:
 # Do not set this db to the same as development or production.
 test:
   <<: *default
-  database: storage/test.sqlite3
+  database: store_test
 
 
-# Store production database in the storage/ directory, which by default
-# is mounted as a persistent Docker volume in config/deploy.yml.
 production:
   primary:
     <<: *default
-    database: store
     pool: 5
-    username: neondb_owner
     host: ep-aged-night-alynhady.c-3.eu-central-1.aws.neon.tech
+    sslmode: require
+    url: <%= Rails.application.credentials.database_url %>
 
   cache:
     <<: *default
-    database: storage/production_cache.sqlite3
+    database: app_production_cache
     migrations_paths: db/cache_migrate
   queue:
     <<: *default
-    database: storage/production_queue.sqlite3
+    database: app_production_queue
     migrations_paths: db/queue_migrate
   cable:
     <<: *default
-    database: storage/production_cable.sqlite3
+    database: app_production_cable
     migrations_paths: db/cable_migrate
